@@ -1,0 +1,60 @@
+/* 1. Taruh paling atas */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn-svelte/tailwind.css';
+/* Anda bisa hapus fontsource inter jika ingin full menggunakan Montserrat */
+@import '@fontsource-variable/inter';
+
+/* ... (bagian :root dan .dark tetap sama) ... */
+
+@theme inline {
+	/* 2. Tambahkan atau ganti default sans-nya */
+	--font-montserrat: 'Montserrat', sans-serif;
+
+	/* Jika ingin Montserrat jadi font utama seluruh website, ubah ini: */
+	--font-sans: 'Montserrat', 'Inter Variable', sans-serif;
+
+	/* ... (variabel lainnya) ... */
+	--color-border: var(
+		--border
+	); /* Ini yang menghubungkan class 'border-border' ke variabel --border */
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--color-primary: #121212;
+	--color-secondary: #1875fa;
+	--color-third: #76b900;
+	--color-four: #f34900;
+	--color-five: #008ce0;
+
+	--shadow-blue:
+		0 28px 8px 0 rgba(24, 117, 250, 0), 0 18px 7px 0 rgba(24, 117, 250, 0.01),
+		0 10px 6px 0 rgba(24, 117, 250, 0.05), 0 5px 5px 0 rgba(24, 117, 250, 0.09),
+		0 1px 2px 0 rgba(24, 117, 250, 0.1);
+	--shadow-orange:
+		0 28px 8px 0 rgba(243, 73, 0, 0), 0 18px 7px 0 rgba(243, 73, 0, 0.01),
+		0 10px 6px 0 rgba(243, 73, 0, 0.05), 0 5px 5px 0 rgba(243, 73, 0, 0.09),
+		0 1px 2px 0 rgba(243, 73, 0, 0.1);
+	--shadow-black:
+		0 28px 8px 0 rgba(18, 18, 18, 0), 0 18px 7px 0 rgba(18, 18, 18, 0.01),
+		0 10px 6px 0 rgba(18, 18, 18, 0.05), 0 5px 5px 0 rgba(18, 18, 18, 0.09),
+		0 1px 2px 0 rgba(18, 18, 18, 0.1);
+	--shadow-green:
+		0 28px 8px 0 rgba(118, 185, 0, 0), 0 18px 7px 0 rgba(118, 185, 0, 0.01),
+		0 10px 6px 0 rgba(118, 185, 0, 0.05), 0 5px 5px 0 rgba(118, 185, 0, 0.09),
+		0 1px 2px 0 rgba(118, 185, 0, 0.1);
+}
+
+@layer base {
+	* {
+		@apply border-border outline-ring/50;
+	}
+	body {
+		/* Secara otomatis akan menggunakan Montserrat karena font-sans sudah diupdate */
+		@apply bg-white text-black;
+	}
+	html {
+		@apply font-sans;
+	}
+}

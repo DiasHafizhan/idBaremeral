@@ -1,0 +1,44 @@
+{
+    "category": {
+        "slug": "addons",
+        "name": "Addons"
+    },
+    "items": [
+        {
+            "package": "addon-1",
+            "type": "HDD",
+            "size": "1TB",
+            "suitable": "All Paket IDBR",
+            "price_monthly": 102000,
+            "price_monthly_formatted": "Rp 102.000",
+            "status": "contact_us"
+        },
+        {
+            "package": "addon-2",
+            "type": "HDD",
+            "size": "2TB",
+            "suitable": "All Paket IDBR",
+            "price_monthly": 178000,
+            "price_monthly_formatted": "Rp 178.000",
+            "status": "contact_us"
+        },
+        {
+            "package": "addon-3",
+            "type": "HDD",
+            "size": "6TB",
+            "suitable": "All Paket IDBR",
+            "price_monthly": 275000,
+            "price_monthly_formatted": "Rp 275.000",
+            "status": "contact_us"
+        },
+        {
+            "package": "addon-4",
+            "type": "HDD",
+            "size": "10TB",
+            "suitable": "All Paket IDBR",
+            "price_monthly": 398000,
+            "price_monthly_formatted": "Rp 398.000",
+            "status": "contact_us"
+        }
+    ]
+}

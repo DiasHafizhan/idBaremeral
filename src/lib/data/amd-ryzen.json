@@ -1,0 +1,254 @@
+{
+    "category": {
+        "slug": "amd",
+        "name": "AMD"
+    },
+    "items": [
+        {
+            "package": "idbr-11",
+            "location": "ID",
+            "cpu": "AMD Ryzen 5 3600",
+            "vcpu": "12 Vcpu",
+            "clock_speed": "4.2Ghz",
+            "memory": "16GB",
+            "storage": [
+                {
+                    "type": "NVMe",
+                    "size": "256GB"
+                }
+            ],
+            "os_options": [
+                "Windows",
+                "Ubuntu",
+                "CentOS",
+                "Debian",
+                "Proxmox"
+            ],
+            "price_monthly": 385000,
+            "price_monthly_formatted": "Rp 385.000"
+        },
+        {
+            "package": "idbr-12",
+            "location": "ID",
+            "cpu": "AMD Ryzen 5 3600",
+            "vcpu": "12 Vcpu",
+            "clock_speed": "4.2Ghz",
+            "memory": "32GB",
+            "storage": [
+                {
+                    "type": "NVMe",
+                    "size": "256GB"
+                }
+            ],
+            "os_options": [
+                "Windows",
+                "Ubuntu",
+                "CentOS",
+                "Debian",
+                "Proxmox"
+            ],
+            "price_monthly": 445000,
+            "price_monthly_formatted": "Rp 445.000"
+        },
+        {
+            "package": "idbr-13",
+            "location": "ID",
+            "cpu": "AMD Ryzen 5 3600",
+            "vcpu": "12 Vcpu",
+            "clock_speed": "4.2Ghz",
+            "memory": "32GB",
+            "storage": [
+                {
+                    "type": "NVMe",
+                    "size": "512GB"
+                }
+            ],
+            "os_options": [
+                "Windows",
+                "Ubuntu",
+                "CentOS",
+                "Debian",
+                "Proxmox"
+            ],
+            "price_monthly": 495000,
+            "price_monthly_formatted": "Rp 495.000"
+        },
+        {
+            "package": "idbr-14",
+            "location": "ID",
+            "cpu": "AMD Ryzen 5 3600",
+            "vcpu": "12 Vcpu",
+            "clock_speed": "4.2Ghz",
+            "memory": "32GB",
+            "storage": [
+                {
+                    "type": "NVMe",
+                    "size": "512GB"
+                },
+                {
+                    "type": "HDD",
+                    "size": "6TB"
+                }
+            ],
+            "os_options": [
+                "Windows",
+                "Ubuntu",
+                "CentOS",
+                "Debian",
+                "Proxmox"
+            ],
+            "price_monthly": 665000,
+            "price_monthly_formatted": "Rp 665.000"
+        },
+        {
+            "package": "idbr-15",
+            "location": "ID",
+            "cpu": "AMD Ryzen 5 3600",
+            "vcpu": "12 Vcpu",
+            "clock_speed": "4.2Ghz",
+            "memory": "32GB",
+            "storage": [
+                {
+                    "type": "NVMe",
+                    "size": "512GB"
+                },
+                {
+                    "type": "HDD",
+                    "size": "2TB"
+                }
+            ],
+            "os_options": [
+                "Windows",
+                "Ubuntu",
+                "CentOS",
+                "Debian",
+                "Proxmox"
+            ],
+            "price_monthly": 565000,
+            "price_monthly_formatted": "Rp 565.000"
+        },
+        {
+            "package": "idbr-16",
+            "location": "ID",
+            "cpu": "AMD Ryzen 5 5600",
+            "vcpu": "12 Vcpu",
+            "clock_speed": "4.4Ghz",
+            "memory": "16GB",
+            "storage": [
+                {
+                    "type": "NVMe",
+                    "size": "256GB"
+                }
+            ],
+            "os_options": [
+                "Windows",
+                "Ubuntu",
+                "CentOS",
+                "Debian",
+                "Proxmox"
+            ],
+            "price_monthly": 435000,
+            "price_monthly_formatted": "Rp 435.000"
+        },
+        {
+            "package": "idbr-17",
+            "location": "ID",
+            "cpu": "AMD Ryzen 5 5600",
+            "vcpu": "12 Vcpu",
+            "clock_speed": "4.4Ghz",
+            "memory": "32GB",
+            "storage": [
+                {
+                    "type": "NVMe",
+                    "size": "256GB"
+                }
+            ],
+            "os_options": [
+                "Windows",
+                "Ubuntu",
+                "CentOS",
+                "Debian",
+                "Proxmox"
+            ],
+            "price_monthly": 495000,
+            "price_monthly_formatted": "Rp 495.000"
+        },
+        {
+            "package": "idbr-18",
+            "location": "ID",
+            "cpu": "AMD Ryzen 5 5600",
+            "vcpu": "12 Vcpu",
+            "clock_speed": "4.4Ghz",
+            "memory": "32GB",
+            "storage": [
+                {
+                    "type": "NVMe",
+                    "size": "512GB"
+                }
+            ],
+            "os_options": [
+                "Windows",
+                "Ubuntu",
+                "CentOS",
+                "Debian",
+                "Proxmox"
+            ],
+            "price_monthly": 515000,
+            "price_monthly_formatted": "Rp 515.000"
+        },
+        {
+            "package": "idbr-19",
+            "location": "ID",
+            "cpu": "AMD Ryzen 5 5600",
+            "vcpu": "12 Vcpu",
+            "clock_speed": "4.4Ghz",
+            "memory": "32GB",
+            "storage": [
+                {
+                    "type": "NVMe",
+                    "size": "512GB"
+                },
+                {
+                    "type": "HDD",
+                    "size": "6TB"
+                }
+            ],
+            "os_options": [
+                "Windows",
+                "Ubuntu",
+                "CentOS",
+                "Debian",
+                "Proxmox"
+            ],
+            "price_monthly": 715000,
+            "price_monthly_formatted": "Rp 715.000"
+        },
+        {
+            "package": "idbr-20",
+            "location": "ID",
+            "cpu": "AMD Ryzen 5 5600",
+            "vcpu": "12 Vcpu",
+            "clock_speed": "4.4Ghz",
+            "memory": "32GB",
+            "storage": [
+                {
+                    "type": "NVMe",
+                    "size": "512GB"
+                },
+                {
+                    "type": "HDD",
+                    "size": "2TB"
+                }
+            ],
+            "os_options": [
+                "Windows",
+                "Ubuntu",
+                "CentOS",
+                "Debian",
+                "Proxmox"
+            ],
+            "price_monthly": 615000,
+            "price_monthly_formatted": "Rp 615.000"
+        }
+    ]
+}

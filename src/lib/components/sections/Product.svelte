@@ -5,103 +5,319 @@
 	import { animate, stagger, inView } from 'motion';
 	import { onMount } from 'svelte';
 
-	const tabs = [
+	import addonsData from '$lib/data/addons.json';
+	import amdRyzenData from '$lib/data/amd-ryzen.json';
+	import appleData from '$lib/data/apple.json';
+	import bgpIpTransitData from '$lib/data/bgp-ip-transit.json';
+	import clusterData from '$lib/data/cluster.json';
+	import dualXeonData from '$lib/data/dual-xeon.json';
+	import intelCoreData from '$lib/data/intel-core.json';
+	import intelXeonDdr3Data from '$lib/data/intel-xeon-ddr3.json';
+	import intelXeonDdr4Data from '$lib/data/intel-xeon-ddr4.json';
+	import nvidiaData from '$lib/data/nvidia.json';
+
+	type PackageItem = Record<string, unknown>;
+	type CategoryData = {
+		category?: {
+			slug?: string;
+			name?: string;
+		};
+		items?: PackageItem[];
+	};
+
+	type Category = {
+		slug: string;
+		name: string;
+		icon: string | null;
+		data: CategoryData;
+		activeColor: string;
+		inactiveColor: string;
+		activeShadow: string;
+		activeTextClass: string;
+		inactiveClass: string;
+	};
+
+	type Column = {
+		key: string;
+		label: string;
+	};
+
+	const blueShadow =
+		'0 28px 8px 0 rgba(24, 117, 250, 0), 0 18px 7px 0 rgba(24, 117, 250, 0.01), 0 10px 6px 0 rgba(24, 117, 250, 0.05), 0 5px 5px 0 rgba(24, 117, 250, 0.09), 0 1px 2px 0 rgba(24, 117, 250, 0.1)';
+	const orangeShadow =
+		'0 28px 8px 0 rgba(243, 73, 0, 0), 0 18px 7px 0 rgba(243, 73, 0, 0.01), 0 10px 6px 0 rgba(243, 73, 0, 0.05), 0 5px 5px 0 rgba(243, 73, 0, 0.09), 0 1px 2px 0 rgba(243, 73, 0, 0.1)';
+	const blackShadow =
+		'0 28px 8px 0 rgba(18, 18, 18, 0), 0 18px 7px 0 rgba(18, 18, 18, 0.01), 0 10px 6px 0 rgba(18, 18, 18, 0.05), 0 5px 5px 0 rgba(18, 18, 18, 0.09), 0 1px 2px 0 rgba(18, 18, 18, 0.1)';
+	const greenShadow =
+		'0 28px 8px 0 rgba(118, 185, 0, 0), 0 18px 7px 0 rgba(118, 185, 0, 0.01), 0 10px 6px 0 rgba(118, 185, 0, 0.05), 0 5px 5px 0 rgba(118, 185, 0, 0.09), 0 1px 2px 0 rgba(118, 185, 0, 0.1)';
+
+	const categories: Category[] = [
 		{
+			slug: 'intel-core',
 			name: 'Intel Core',
 			icon: '/os/os_intel.png',
-			baseClass: 'border-five bg-white',
-			activeClass: 'text-slate-800 shadow-blue',
-			inactiveClass: 'text-gray-500 hover:bg-gray-50'
+			data: intelCoreData,
+			activeColor: '#1875fa',
+			inactiveColor: 'rgba(24, 117, 250, 0.12)',
+			activeShadow: blueShadow,
+			activeTextClass: 'text-primary',
+			inactiveClass: 'text-[#959595] hover:text-primary [&_img]:opacity-75'
 		},
 		{
+			slug: 'amd-ryzen',
 			name: 'AMD Ryzen',
 			icon: '/os/os_ryzen.png',
-			baseClass: 'border-four bg-white',
-			activeClass: 'text-gray-600 shadow-orange',
-			inactiveClass: 'text-gray-500 hover:bg-gray-50'
+			data: amdRyzenData,
+			activeColor: '#f34900',
+			inactiveColor: 'rgba(243, 73, 0, 0.12)',
+			activeShadow: orangeShadow,
+			activeTextClass: 'text-primary',
+			inactiveClass: 'text-[#959595] hover:text-primary [&_img]:opacity-75'
 		},
 		{
+			slug: 'apple-silicon',
 			name: 'Apple Silicon',
 			icon: null,
-			baseClass: 'border-primary bg-white',
-			activeClass: 'text-gray-600 shadow-black',
-			inactiveClass: 'text-gray-500 hover:bg-gray-50'
+			data: appleData,
+			activeColor: '#121212',
+			inactiveColor: 'rgba(18, 18, 18, 0.08)',
+			activeShadow: blackShadow,
+			activeTextClass: 'text-primary',
+			inactiveClass: 'text-[#959595] hover:text-primary'
 		},
 		{
+			slug: 'nvidia',
 			name: 'VGA NVIDIA',
 			icon: '/os/os_vga.png',
-			baseClass: 'border-third bg-white',
-			activeClass: 'text-[#4A7200] shadow-green',
-			inactiveClass: 'text-gray-500 hover:bg-gray-50'
+			data: nvidiaData,
+			activeColor: '#76b900',
+			inactiveColor: 'rgba(118, 185, 0, 0.12)',
+			activeShadow: greenShadow,
+			activeTextClass: 'text-[#4A7200]',
+			inactiveClass: 'text-[#959595] hover:text-[#4A7200] [&_img]:opacity-75'
 		},
 		{
+			slug: 'intel-xeon-ddr4',
 			name: 'Intel Xeon DDR4',
 			icon: '/os/os_xeon.png',
-			baseClass: 'border-transparent',
-			activeClass: '',
-			inactiveClass: 'bg-neutral-300/20 text-gray-500 opacity-80'
+			data: intelXeonDdr4Data,
+			activeColor: '#121212',
+			inactiveColor: 'rgba(18, 18, 18, 0.08)',
+			activeShadow: blackShadow,
+			activeTextClass: 'text-primary',
+			inactiveClass: 'text-[#959595] hover:text-primary [&_img]:opacity-75'
+		},
+		{
+			slug: 'intel-xeon-ddr3',
+			name: 'Intel Xeon DDR3',
+			icon: '/os/os_xeon.png',
+			data: intelXeonDdr3Data,
+			activeColor: '#121212',
+			inactiveColor: 'rgba(18, 18, 18, 0.08)',
+			activeShadow: blackShadow,
+			activeTextClass: 'text-primary',
+			inactiveClass: 'text-[#959595] hover:text-primary [&_img]:opacity-75'
+		},
+		{
+			slug: 'dual-xeon',
+			name: 'Dual Xeon',
+			icon: '/os/os_xeon.png',
+			data: dualXeonData,
+			activeColor: '#121212',
+			inactiveColor: 'rgba(18, 18, 18, 0.08)',
+			activeShadow: blackShadow,
+			activeTextClass: 'text-primary',
+			inactiveClass: 'text-[#959595] hover:text-primary [&_img]:opacity-75'
+		},
+		{
+			slug: 'cluster-private-cloud',
+			name: 'Cluster / Private Cloud',
+			icon: '/os/os_proxmox.svg',
+			data: clusterData,
+			activeColor: '#121212',
+			inactiveColor: 'rgba(18, 18, 18, 0.08)',
+			activeShadow: blackShadow,
+			activeTextClass: 'text-primary',
+			inactiveClass: 'text-[#959595] hover:text-primary [&_img]:opacity-75'
+		},
+		{
+			slug: 'bgp-ip-transit',
+			name: 'BGP IP Transit',
+			icon: null,
+			data: bgpIpTransitData,
+			activeColor: '#1875fa',
+			inactiveColor: 'rgba(24, 117, 250, 0.12)',
+			activeShadow: blueShadow,
+			activeTextClass: 'text-primary',
+			inactiveClass: 'text-[#959595] hover:text-primary'
+		},
+		{
+			slug: 'addons',
+			name: 'Addons',
+			icon: null,
+			data: addonsData,
+			activeColor: '#1875fa',
+			inactiveColor: 'rgba(24, 117, 250, 0.12)',
+			activeShadow: blueShadow,
+			activeTextClass: 'text-primary',
+			inactiveClass: 'text-[#959595] hover:text-primary'
 		}
 	];
 
-	const products = [
-		{
-			category: 'Intel Core',
-			id: 'idbr-1',
-			cpuName: 'Intel i7 8700',
-			cpuSpec: '12 Vcpu @4.6Ghz',
-			ram: '32 GB',
-			storage: '256 GB',
-			hdd: '32 GB',
-			price: 'Rp.385.000'
-		},
-		{
-			category: 'Intel Core',
-			id: 'idbr-2',
-			cpuName: 'Intel i7 8700',
-			cpuSpec: '12 Vcpu @4.6Ghz',
-			ram: '32 GB',
-			storage: '512 GB',
-			hdd: '32 GB',
-			price: 'Rp.512.000'
-		},
-		{
-			category: 'AMD Ryzen',
-			id: 'idbr-3',
-			cpuName: 'AMD Ryzen 9',
-			cpuSpec: '12 Vcpu @4.6Ghz',
-			ram: '32 GB',
-			storage: '128 GB',
-			hdd: '32 GB',
-			price: 'Rp.400.000'
-		},
-		{
-			category: 'Apple Silicon',
-			id: 'idbr-4',
-			cpuName: 'Apple M2 Ultra',
-			cpuSpec: '24 Core',
-			ram: '64 GB',
-			storage: '256 GB',
-			hdd: 'N/A',
-			price: 'Rp.700.000'
-		},
-		{
-			category: 'VGA NVIDIA',
-			id: 'idbr-5',
-			cpuName: 'Intel + RTX 3090',
-			cpuSpec: '12 Vcpu @4.6Ghz',
-			ram: '32 GB',
-			storage: '512 GB',
-			hdd: '32 GB',
-			price: 'Rp.485.000'
-		}
-	];
+	const osIcons: Record<string, string> = {
+		Windows: '/os/os_windows.svg',
+		Ubuntu: '/os/os_ubuntu.svg',
+		Debian: '/os/os_debian.svg',
+		Proxmox: '/os/os_proxmox.svg'
+	};
 
-	let activeTab = $state('Intel Core');
+	const actionLabels: Record<string, string> = {
+		available: 'Order',
+		coming_soon: 'Coming Soon',
+		limited_order: 'Limited Order',
+		on_develop: 'On Develop',
+		contact_us: 'Contact Us'
+	};
+
+	let activeTab = $state(categories[0].slug);
+
+	const activeCategory = $derived(
+		categories.find((category) => category.slug === activeTab) ?? categories[0]
+	);
+	const activeRows = $derived(toArray(activeCategory.data.items));
+	const activeColumns = $derived(getColumnsByCategory(activeCategory.slug));
 
 	let sectionEl = $state<HTMLElement | null>(null);
 	let headingEl = $state<HTMLElement | null>(null);
 	let tabsEl = $state<HTMLElement | null>(null);
 	let contentEl = $state<HTMLElement | null>(null);
+
+	function toArray<T>(value: unknown): T[] {
+		return Array.isArray(value) ? (value as T[]) : [];
+	}
+
+	function getText(item: PackageItem, key: string) {
+		const value = item[key];
+		if (value === null || value === undefined || value === '') return '-';
+		return String(value);
+	}
+
+	function getPrice(item: PackageItem) {
+		return getText(item, 'price_monthly_formatted');
+	}
+
+	function getStatus(item: PackageItem) {
+		const status = item.status;
+		return typeof status === 'string' ? status : 'available';
+	}
+
+	function getActionLabel(item: PackageItem, fallbackStatus: string | undefined = undefined) {
+		return actionLabels[fallbackStatus ?? getStatus(item)] ?? 'Order';
+	}
+
+	function isActionDisabled(item: PackageItem, fallbackStatus: string | undefined = undefined) {
+		return ['coming_soon', 'on_develop'].includes(fallbackStatus ?? getStatus(item));
+	}
+
+	function getMemory(item: PackageItem) {
+		return [item.memory, item.memory_type].filter(Boolean).join(' ') || '-';
+	}
+
+	function getCpuMeta(item: PackageItem) {
+		return [item.vcpu, item.clock_speed].filter(Boolean).join(' / ') || '-';
+	}
+
+	function getGpu(item: PackageItem) {
+		return [item.gpu, item.gpu_memory].filter(Boolean).join(' / ') || '-';
+	}
+
+	function formatStorage(storage: unknown) {
+		return toArray<PackageItem>(storage)
+			.map((item) => [item.type, item.size].filter(Boolean).join(' '))
+			.filter(Boolean);
+	}
+
+	function getLocationFlag(item: PackageItem) {
+		if (item.location === 'ID') return 'ID';
+		return typeof item.location === 'string' ? item.location : '';
+	}
+
+	function getColumnsByCategory(categorySlug: string): Column[] {
+		const base = [{ key: 'package', label: 'Paket' }];
+
+		if (
+			['intel-core', 'amd-ryzen', 'intel-xeon-ddr4', 'intel-xeon-ddr3', 'dual-xeon'].includes(
+				categorySlug
+			)
+		) {
+			return [
+				...base,
+				{ key: 'cpu', label: 'CPU' },
+				{ key: 'memory', label: 'RAM' },
+				{ key: 'storage', label: 'Storage' },
+				{ key: 'os', label: 'Pilihan OS' },
+				{ key: 'price', label: 'Harga' },
+				{ key: 'action', label: 'Action' }
+			];
+		}
+
+		if (categorySlug === 'nvidia') {
+			return [
+				...base,
+				{ key: 'cpu', label: 'CPU' },
+				{ key: 'gpu', label: 'GPU' },
+				{ key: 'memory', label: 'RAM' },
+				{ key: 'storage', label: 'Storage' },
+				{ key: 'price', label: 'Harga' },
+				{ key: 'action', label: 'Action' }
+			];
+		}
+
+		if (categorySlug === 'apple-silicon') {
+			return [
+				...base,
+				{ key: 'type', label: 'Type' },
+				{ key: 'memory', label: 'Memory' },
+				{ key: 'storage', label: 'Storage' },
+				{ key: 'supported_apps', label: 'Supported App' },
+				{ key: 'price', label: 'Harga' },
+				{ key: 'action', label: 'Action' }
+			];
+		}
+
+		if (categorySlug === 'cluster-private-cloud') {
+			return [
+				...base,
+				{ key: 'type', label: 'Type' },
+				{ key: 'memory', label: 'Memory' },
+				{ key: 'storage', label: 'Storage' },
+				{ key: 'virtualization', label: 'Virtualization' },
+				{ key: 'price', label: 'Harga' },
+				{ key: 'action', label: 'Action' }
+			];
+		}
+
+		if (categorySlug === 'bgp-ip-transit') {
+			return [
+				...base,
+				{ key: 'connection_type', label: 'Type Koneksi' },
+				{ key: 'speed', label: 'Speed' },
+				{ key: 'anti_ddos', label: 'Anti DDoS' },
+				{ key: 'byo_ip', label: 'BYO IP' },
+				{ key: 'price', label: 'Harga' },
+				{ key: 'action', label: 'Action' }
+			];
+		}
+
+		return [
+			...base,
+			{ key: 'type', label: 'Type' },
+			{ key: 'size', label: 'Size' },
+			{ key: 'suitable', label: 'Suitable' },
+			{ key: 'price', label: 'Harga' },
+			{ key: 'action', label: 'Action' }
+		];
+	}
 
 	onMount(() => {
 		if (!sectionEl) return;
@@ -137,32 +353,36 @@
 		style="opacity: 0;"
 	>
 		<h2 class="mb-6 text-3xl leading-tight font-bold text-primary md:text-5xl">
-			Performa Dedicated<br />Harga Tetap Bersahabat
+			Dedicated Server Package
 		</h2>
-		<p class="text-base font-normal text-primary md:text-lg">
+		<p class="max-w-5xl text-base font-normal text-primary md:text-lg">
 			Nikmati performa server fisik dedicated dengan harga yang tetap masuk akal. Cocok untuk
 			kebutuhan komputasi berat, deployment aplikasi, private server, hingga workload yang butuh
 			resource stabil tanpa berbagi dengan pengguna lain.
 		</p>
 	</div>
 
-	<!-- Tabs -->
 	<Tabs.Root bind:value={activeTab} class="w-full">
 		<div bind:this={tabsEl} style="opacity: 0;">
 			<Tabs.List
-				class="mb-0 flex w-full [scrollbar-width:none] flex-nowrap items-center justify-start gap-3 overflow-x-auto overflow-y-hidden bg-transparent px-4 pt-10 pb-12 [-ms-overflow-style:none] lg:mb-12 lg:flex-wrap lg:justify-center lg:gap-4 lg:overflow-visible lg:p-0 [&::-webkit-scrollbar]:hidden"
+				class="mb-8 flex !h-auto w-full [scrollbar-width:none] flex-nowrap items-center justify-start gap-3 overflow-x-auto overflow-y-hidden bg-transparent px-4 pt-10 pb-12 [-ms-overflow-style:none] lg:mb-10 lg:flex-wrap lg:justify-center lg:gap-x-4 lg:gap-y-5 lg:overflow-visible lg:px-0 lg:pt-0 lg:pb-6 [&::-webkit-scrollbar]:hidden"
 			>
-				{#each tabs as tab (tab.name)}
+				{#each categories as category (category.slug)}
 					<Tabs.Trigger
-						value={tab.name}
-						disabled={tab.name === 'Intel Xeon DDR4'}
-						class={`flex shrink-0 cursor-pointer items-center gap-3 rounded-full border-[1.5px] px-5 py-6 text-base font-normal transition-all ${tab.baseClass} ${activeTab === tab.name ? tab.activeClass : tab.inactiveClass}`}
+						value={category.slug}
+						onclick={() => (activeTab = category.slug)}
+						style={`border-color: ${activeTab === category.slug ? category.activeColor : category.inactiveColor}; box-shadow: ${activeTab === category.slug ? category.activeShadow : '0 4px 14px 0 rgba(18, 18, 18, 0.08)'};`}
+						class={`flex h-[54px] shrink-0 cursor-pointer items-center gap-3 rounded-full border-2 bg-white px-5 py-0 text-sm font-bold tracking-normal transition-all duration-200 hover:-translate-y-0.5 md:h-[60px] md:px-6 md:text-base ${activeTab === category.slug ? `${category.activeTextClass} [&_img]:opacity-100` : category.inactiveClass}`}
 					>
-						{#if tab.icon}
-							<img src={tab.icon} alt={tab.name} class="h-[22px] w-auto object-contain" />
-						{:else if tab.name === 'Apple Silicon'}
+						{#if category.icon}
+							<img
+								src={category.icon}
+								alt={category.name}
+								class="h-6 w-auto object-contain transition-opacity md:h-7"
+							/>
+						{:else if category.slug === 'apple-silicon'}
 							<svg
-								class="h-[22px] w-auto"
+								class="h-6 w-auto md:h-7"
 								viewBox="0 0 384 512"
 								fill="currentColor"
 								xmlns="http://www.w3.org/2000/svg"
@@ -171,188 +391,164 @@
 								/></svg
 							>
 						{/if}
-						{tab.name}
+						{category.name}
 					</Tabs.Trigger>
 				{/each}
 			</Tabs.List>
 		</div>
 
 		<div bind:this={contentEl} style="opacity: 0;">
-			{#each tabs as tab (tab.name)}
-				<Tabs.Content value={tab.name} class="mt-0 outline-none">
-					<!-- Desktop Table -->
-					<div class="hidden overflow-x-auto lg:block">
-						<table class="w-full border-collapse text-left">
-							<thead>
-								<tr class="bg-gray-50 text-sm font-semibold text-gray-600">
-									<th class="rounded-l-lg px-6 py-5 text-center">Paket</th>
-									<th class="px-6 py-5 text-center">CPU</th>
-									<th class="px-6 py-5 text-center">RAM</th>
-									<th class="px-6 py-5 text-center">Storage</th>
-									<th class="px-6 py-5 text-center">Pilihan OS</th>
-									<th class="px-6 py-5 text-center">Harga</th>
-									<th class="rounded-r-lg px-6 py-5"></th>
+			<Tabs.Content value={activeCategory.slug} class="mt-0 outline-none">
+				<div class="overflow-hidden rounded-2xl border border-[#EEF0F3] bg-white">
+					<div class="overflow-x-auto">
+						<table class="w-full min-w-[1024px] border-collapse text-left">
+							<thead class="bg-[#F7F8FA]">
+								<tr>
+									{#each activeColumns as column (column.key)}
+										<th class="px-6 py-5 text-sm font-bold whitespace-nowrap text-[#4B5563]">
+											{column.label}
+										</th>
+									{/each}
 								</tr>
 							</thead>
-							<tbody class="divide-y divide-gray-100">
-								{#each products.filter((p) => p.category === tab.name) as product (product.id)}
-									<tr class="transition-colors hover:bg-gray-50">
-										<td class="px-6 py-6">
-											<div class="flex items-center gap-4">
-												<div class="flex h-10 w-10 items-center justify-center rounded-lg p-2">
-													<img
-														src="/os/os_intel.png"
-														alt="Intel"
-														class="h-full w-full object-contain"
-													/>
-												</div>
-												<span class="text-xs font-medium text-gray-600">{product.id}</span>
-											</div>
-										</td>
-										<td class="px-6 py-6">
-											<div class="text-gray-900">{product.cpuName}</div>
-											<div class="text-sm text-gray-500">{product.cpuSpec}</div>
-										</td>
-										<td class="font- px-6 py-6 text-center text-sm text-gray-600">{product.ram}</td>
-										<td class="font- px-6 py-6 text-center text-sm text-gray-600"
-											>{product.storage}</td
-										>
-										<td class="px-6 py-6">
-											<div class="flex items-center justify-center gap-2">
-												<div
-													class="flex h-6 w-6 items-center justify-center rounded-full text-[10px] text-white"
-												>
-													<img src="/os/os_debian.svg" alt="" />
-												</div>
-												<div
-													class="flex h-6 w-6 items-center justify-center text-[10px] text-white"
-												>
-													<img src="/os/os_ubuntu.svg" alt="" />
-												</div>
-												<div
-													class="flex h-6 w-6 items-center justify-center rounded-full text-[10px] text-white"
-												>
-													<img src="/os/os_windows.svg" alt="" />
-												</div>
-												<div
-													class="flex h-6 w-6 items-center justify-center text-[10px] font-bold text-white"
-												>
-													<img src="/os/os_proxmox.svg" alt="" />
-												</div>
-											</div>
-										</td>
-										<td class="px-6 py-6 text-center text-secondary">{product.price}</td>
-										<td class="px-6 py-6 text-right">
-											<Button
-												size="fit"
-												iconLeft={ShoppingCartIcon}
-												class="font- flex items-center gap-2 rounded-lg bg-secondary px-6 py-2.5 text-white hover:bg-blue-700"
-											>
-												Order
-											</Button>
-										</td>
+							<tbody>
+								{#each activeRows as item, index (`${getText(item, 'package')}-${index}`)}
+									<tr
+										class="border-b border-[#EEF0F3] transition-colors last:border-b-0 hover:bg-gray-50"
+									>
+										{#each activeColumns as column (column.key)}
+											<td class="px-6 py-6 align-middle text-sm text-[#667085]">
+												{#if column.key === 'package'}
+													<div class="flex items-center gap-4">
+														{#if activeCategory.icon}
+															<div
+																class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white"
+															>
+																<img
+																	src={activeCategory.icon}
+																	alt={activeCategory.name}
+																	class="max-h-8 max-w-8 object-contain"
+																/>
+															</div>
+														{/if}
+														<div>
+															<div class="font-semibold text-[#1F2937]">
+																{getText(item, 'package')}
+															</div>
+															{#if getLocationFlag(item)}
+																<div class="mt-1 text-xs font-medium text-[#667085]">
+																	{getLocationFlag(item)}
+																</div>
+															{/if}
+														</div>
+													</div>
+												{:else if column.key === 'cpu'}
+													<div>
+														<div class="font-medium text-[#1F2937]">{getText(item, 'cpu')}</div>
+														<div class="mt-1 text-sm text-[#667085]">{getCpuMeta(item)}</div>
+													</div>
+												{:else if column.key === 'memory'}
+													<span class="font-medium text-[#1F2937]">{getMemory(item)}</span>
+												{:else if column.key === 'storage'}
+													{@const storageItems = formatStorage(item.storage)}
+													{#if storageItems.length}
+														<div class="flex flex-col gap-1 text-[#667085]">
+															{#each storageItems as storageItem}
+																<span>{storageItem}</span>
+															{/each}
+														</div>
+													{:else}
+														<span>-</span>
+													{/if}
+												{:else if column.key === 'os'}
+													{@const osOptions = toArray<string>(item.os_options)}
+													{#if osOptions.length}
+														<div class="flex flex-wrap items-center gap-2">
+															{#each osOptions as os}
+																{#if osIcons[os]}
+																	<span
+																		title={os}
+																		class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white"
+																	>
+																		<img
+																			src={osIcons[os]}
+																			alt={os}
+																			class="h-6 w-6 object-contain"
+																		/>
+																	</span>
+																{:else}
+																	<span
+																		class="rounded-full border border-[#E5E7EB] bg-white px-2.5 py-1 text-xs font-medium text-[#667085]"
+																	>
+																		{os}
+																	</span>
+																{/if}
+															{/each}
+														</div>
+													{:else}
+														<span>-</span>
+													{/if}
+												{:else if column.key === 'gpu'}
+													<span class="font-medium text-[#1F2937]">{getGpu(item)}</span>
+												{:else if column.key === 'supported_apps'}
+													{@const apps = toArray<string>(item.supported_apps)}
+													{#if apps.length}
+														<div class="flex flex-wrap gap-2">
+															{#each apps as app}
+																<span
+																	class="rounded-full border border-[#E5E7EB] bg-white px-2.5 py-1 text-xs font-medium text-[#667085]"
+																>
+																	{app}
+																</span>
+															{/each}
+														</div>
+													{:else}
+														<span>-</span>
+													{/if}
+												{:else if column.key === 'virtualization'}
+													<span class="font-medium text-[#1F2937]">
+														{getText(item, 'virtualization') === '-'
+															? 'Proxmox'
+															: getText(item, 'virtualization')}
+													</span>
+												{:else if column.key === 'price'}
+													<span class="font-semibold text-[#1677FF]">{getPrice(item)}</span>
+												{:else if column.key === 'action'}
+													<Button
+														size="fit"
+														iconLeft={ShoppingCartIcon}
+														disabled={isActionDisabled(
+															item,
+															activeCategory.slug === 'addons' ? 'contact_us' : undefined
+														)}
+														class={`flex min-w-[128px] items-center justify-center gap-2 rounded-[10px] px-5 py-2.5 text-sm font-semibold text-white ${isActionDisabled(item, activeCategory.slug === 'addons' ? 'contact_us' : undefined) ? 'cursor-not-allowed bg-[#D0D5DD] hover:bg-[#D0D5DD]' : 'bg-[#1677FF] hover:bg-[#0F63D8]'}`}
+													>
+														{getActionLabel(
+															item,
+															activeCategory.slug === 'addons' ? 'contact_us' : undefined
+														)}
+													</Button>
+												{:else}
+													<span>{getText(item, column.key)}</span>
+												{/if}
+											</td>
+										{/each}
 									</tr>
 								{:else}
 									<tr>
-										<td colspan="7" class="py-12 text-center text-gray-500">
-											Tidak ada paket tersedia untuk kategori ini.
+										<td
+											colspan={activeColumns.length}
+											class="px-6 py-14 text-center text-sm text-[#667085]"
+										>
+											Belum ada package tersedia untuk kategori ini.
 										</td>
 									</tr>
 								{/each}
 							</tbody>
 						</table>
 					</div>
-
-					<!-- Mobile & Tablet Cards -->
-					<div class="flex flex-col gap-6 lg:hidden">
-						{#each products.filter((p) => p.category === tab.name) as product (product.id)}
-							<div class="bg-white px-4 py-3">
-								<!-- Header -->
-								<div class="mb-4 flex items-center gap-3">
-									<div class="flex h-8 w-8 items-center justify-center rounded">
-										<img src="/os/os_intel.png" alt="Intel" class="h-full w-full object-contain" />
-									</div>
-									<span class="font-medium text-gray-500">{product.id}</span>
-								</div>
-
-								<!-- Price -->
-								<div class="mb-4 flex items-baseline">
-									<span class="text-2xl font-bold text-gray-900"
-										>{product.price.replace('.', '')}</span
-									>
-									<span class="font-medium text-[#959595]">/bulan</span>
-								</div>
-
-								<!-- Specs -->
-								<div class="textprimary mb-3 text-xs font-normal">Spesification</div>
-
-								<div class="mb-3 grid grid-cols-2 gap-x-4 gap-y-3">
-									<div class="flex gap-3">
-										<div class="mb-1 text-xs font-normal text-primary uppercase">CORE</div>
-										<div class="text-xs font-bold text-primary">
-											{product.cpuSpec.toUpperCase()}
-										</div>
-									</div>
-									<div class="flex gap-3">
-										<div class="mb-1 text-xs font-normal text-primary uppercase">RAM</div>
-										<div class="text-xs font-bold text-primary">{product.ram}</div>
-									</div>
-									<div class="flex gap-3">
-										<div class="mb-1 text-xs font-normal text-primary uppercase">NVMe</div>
-										<div class="text-xs font-bold text-primary">
-											{product.cpuSpec.toUpperCase()}
-										</div>
-									</div>
-									<div class="flex gap-3">
-										<div class="mb-1 text-xs font-normal text-primary uppercase">SAS HDD</div>
-										<div class="text-xs font-bold text-primary">{product.hdd}</div>
-									</div>
-								</div>
-
-								<!-- OS -->
-								<div class="mb-5 flex items-center gap-3">
-									<div class="text-xs font-medium text-gray-500">Pilihan OS</div>
-									<div class="flex items-center gap-3">
-										<!-- Placeholder OS Logos based on colors from the image -->
-										<div
-											class="flex h-6 w-6 items-center justify-center rounded-full text-[10px] text-white"
-										>
-											<img src="/os/os_debian.svg" alt="" />
-										</div>
-										<div class="flex h-6 w-6 items-center justify-center text-[10px] text-white">
-											<img src="/os/os_ubuntu.svg" alt="" />
-										</div>
-										<div
-											class="flex h-6 w-6 items-center justify-center rounded-full text-[10px] text-white"
-										>
-											<img src="/os/os_windows.svg" alt="" />
-										</div>
-										<div
-											class="flex h-6 w-6 items-center justify-center text-[10px] font-bold text-white"
-										>
-											<img src="/os/os_proxmox.svg" alt="" />
-										</div>
-									</div>
-								</div>
-
-								<!-- Order Button -->
-								<Button
-									size="full"
-									class="flex items-center justify-center gap-2 rounded-lg bg-secondary py-3.5 font-semibold text-white hover:bg-blue-700"
-								>
-									<ShoppingCartIcon class="h-5 w-5" /> Order
-								</Button>
-							</div>
-						{:else}
-							<div
-								class="rounded-2xl border-2 border-dashed border-gray-200 py-12 text-center text-gray-500"
-							>
-								Tidak ada paket tersedia untuk kategori ini.
-							</div>
-						{/each}
-					</div>
-				</Tabs.Content>
-			{/each}
+				</div>
+			</Tabs.Content>
 		</div>
 	</Tabs.Root>
 </section>

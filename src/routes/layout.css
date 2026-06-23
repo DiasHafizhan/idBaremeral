@@ -28,6 +28,17 @@
 	--color-four: #f34900;
 	--color-five: #008ce0;
 
+	--color-intel-active: #1875fa;
+	--color-intel-inactive: rgba(24, 117, 250, 0.12);
+	--color-amd-active: #f34900;
+	--color-amd-inactive: rgba(243, 73, 0, 0.12);
+	--color-apple-active: #121212;
+	--color-apple-inactive: rgba(18, 18, 18, 0.08);
+	--color-nvidia-active: #76b900;
+	--color-nvidia-inactive: rgba(118, 185, 0, 0.12);
+	--color-xeon-active: #121212;
+	--color-xeon-inactive: rgba(18, 18, 18, 0.08);
+
 	--shadow-blue:
 		0 28px 8px 0 rgba(24, 117, 250, 0), 0 18px 7px 0 rgba(24, 117, 250, 0.01),
 		0 10px 6px 0 rgba(24, 117, 250, 0.05), 0 5px 5px 0 rgba(24, 117, 250, 0.09),

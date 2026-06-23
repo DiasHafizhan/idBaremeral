@@ -1,0 +1,23 @@
+{
+    "category": {
+        "slug": "cluster-private-cloud",
+        "name": "Cluster / Private Cloud"
+    },
+    "items": [
+        {
+            "package": "cluster",
+            "type": "Pilih 5 Node yang anda suka",
+            "memory": "All Size RAM",
+            "storage": [
+                {
+                    "type": "NVMe & HDD",
+                    "size": "All Size Storage"
+                }
+            ],
+            "virtualization": "Proxmox",
+            "price_monthly": null,
+            "price_monthly_formatted": "-",
+            "status": "coming_soon"
+        }
+    ]
+}

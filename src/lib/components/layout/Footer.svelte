@@ -131,7 +131,6 @@
 					<ul class="flex flex-col gap-4 text-sm text-gray-700">
 						<li><a href="#" class="transition-colors hover:text-black">Paket</a></li>
 						<li><a href="#" class="transition-colors hover:text-black">Fitur</a></li>
-						<li><a href="#" class="transition-colors hover:text-black">Rekomendasi</a></li>
 					</ul>
 				</div>
 

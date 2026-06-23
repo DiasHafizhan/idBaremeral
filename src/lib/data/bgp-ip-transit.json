@@ -1,0 +1,28 @@
+{
+    "category": {
+        "slug": "bgp_ip_transit",
+        "name": "BGP IP Transit"
+    },
+    "items": [
+        {
+            "package": "1 Gbps",
+            "connection_type": "Standard BGP Transit",
+            "speed": "Up to 1000 Mbps",
+            "anti_ddos": "Basic DDoS protection (blackhole)",
+            "byo_ip": "Bring Your Own IP (BGP)",
+            "price_monthly": 7000000,
+            "price_monthly_formatted": "Rp 7.000.000",
+            "status": "available"
+        },
+        {
+            "package": "1 Gbps",
+            "connection_type": "DDoS-Protected BGP Transit",
+            "speed": "Up to 1000 Mbps",
+            "anti_ddos": "Advanced Anti-DDoS Protection included",
+            "byo_ip": "Bring Your Own IP (BGP)",
+            "price_monthly": 35000000,
+            "price_monthly_formatted": "Rp 35.000.000",
+            "status": "available"
+        }
+    ]
+}

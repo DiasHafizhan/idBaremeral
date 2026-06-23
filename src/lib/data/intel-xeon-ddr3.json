@@ -1,0 +1,272 @@
+{
+    "category": {
+        "slug": "intel_xeon_ddr3",
+        "name": "Intel Xeon DDR3"
+    },
+    "items": [
+        {
+            "package": "idbr-31",
+            "location": "ID",
+            "cpu": "Intel Xeon E5 2676V3",
+            "vcpu": "24 Vcpu",
+            "clock_speed": "3Ghz",
+            "memory": "32GB",
+            "memory_type": "DDR3",
+            "storage": [
+                {
+                    "type": "NVMe",
+                    "size": "256GB"
+                }
+            ],
+            "os_options": [
+                "Windows",
+                "Ubuntu",
+                "CentOS",
+                "Debian",
+                "Proxmox"
+            ],
+            "price_monthly": 385000,
+            "price_monthly_formatted": "Rp 385.000"
+        },
+        {
+            "package": "idbr-32",
+            "location": "ID",
+            "cpu": "Intel Xeon E5 2676V3",
+            "vcpu": "24 Vcpu",
+            "clock_speed": "3Ghz",
+            "memory": "64GB",
+            "memory_type": "DDR3",
+            "storage": [
+                {
+                    "type": "NVMe",
+                    "size": "256GB"
+                }
+            ],
+            "os_options": [
+                "Windows",
+                "Ubuntu",
+                "CentOS",
+                "Debian",
+                "Proxmox"
+            ],
+            "price_monthly": 445000,
+            "price_monthly_formatted": "Rp 445.000"
+        },
+        {
+            "package": "idbr-33",
+            "location": "ID",
+            "cpu": "Intel Xeon E5 2676V3",
+            "vcpu": "24 Vcpu",
+            "clock_speed": "3Ghz",
+            "memory": "64GB",
+            "memory_type": "DDR3",
+            "storage": [
+                {
+                    "type": "NVMe",
+                    "size": "256GB"
+                },
+                {
+                    "type": "HDD",
+                    "size": "2TB"
+                }
+            ],
+            "os_options": [
+                "Windows",
+                "Ubuntu",
+                "CentOS",
+                "Debian",
+                "Proxmox"
+            ],
+            "price_monthly": 595000,
+            "price_monthly_formatted": "Rp 595.000"
+        },
+        {
+            "package": "idbr-34",
+            "location": "ID",
+            "cpu": "Intel Xeon E5 2676V3",
+            "vcpu": "24 Vcpu",
+            "clock_speed": "3Ghz",
+            "memory": "64GB",
+            "memory_type": "DDR3",
+            "storage": [
+                {
+                    "type": "NVMe",
+                    "size": "256GB"
+                },
+                {
+                    "type": "HDD",
+                    "size": "6TB"
+                }
+            ],
+            "os_options": [
+                "Windows",
+                "Ubuntu",
+                "CentOS",
+                "Debian",
+                "Proxmox"
+            ],
+            "price_monthly": 695000,
+            "price_monthly_formatted": "Rp 695.000"
+        },
+        {
+            "package": "idbr-35",
+            "location": "ID",
+            "cpu": "Intel Xeon E5 2676V3",
+            "vcpu": "24 Vcpu",
+            "clock_speed": "3Ghz",
+            "memory": "64GB",
+            "memory_type": "DDR3",
+            "storage": [
+                {
+                    "type": "NVMe",
+                    "size": "256GB"
+                },
+                {
+                    "type": "HDD",
+                    "size": "10TB"
+                }
+            ],
+            "os_options": [
+                "Windows",
+                "Ubuntu",
+                "CentOS",
+                "Debian",
+                "Proxmox"
+            ],
+            "price_monthly": 845000,
+            "price_monthly_formatted": "Rp 845.000"
+        },
+        {
+            "package": "idbr-36",
+            "location": "ID",
+            "cpu": "Intel Xeon E5 2698V3",
+            "vcpu": "32 Vcpu",
+            "clock_speed": "3.4Ghz",
+            "memory": "32GB",
+            "memory_type": "DDR3",
+            "storage": [
+                {
+                    "type": "NVMe",
+                    "size": "256GB"
+                }
+            ],
+            "os_options": [
+                "Windows",
+                "Ubuntu",
+                "CentOS",
+                "Debian",
+                "Proxmox"
+            ],
+            "price_monthly": 445000,
+            "price_monthly_formatted": "Rp 445.000"
+        },
+        {
+            "package": "idbr-37",
+            "location": "ID",
+            "cpu": "Intel Xeon E5 2698V3",
+            "vcpu": "32 Vcpu",
+            "clock_speed": "3.4Ghz",
+            "memory": "64GB",
+            "memory_type": "DDR3",
+            "storage": [
+                {
+                    "type": "NVMe",
+                    "size": "256GB"
+                }
+            ],
+            "os_options": [
+                "Windows",
+                "Ubuntu",
+                "CentOS",
+                "Debian",
+                "Proxmox"
+            ],
+            "price_monthly": 525000,
+            "price_monthly_formatted": "Rp 525.000"
+        },
+        {
+            "package": "idbr-38",
+            "location": "ID",
+            "cpu": "Intel Xeon E5 2698V3",
+            "vcpu": "32 Vcpu",
+            "clock_speed": "3.4Ghz",
+            "memory": "64GB",
+            "memory_type": "DDR3",
+            "storage": [
+                {
+                    "type": "NVMe",
+                    "size": "256GB"
+                },
+                {
+                    "type": "HDD",
+                    "size": "2TB"
+                }
+            ],
+            "os_options": [
+                "Windows",
+                "Ubuntu",
+                "CentOS",
+                "Debian",
+                "Proxmox"
+            ],
+            "price_monthly": 675000,
+            "price_monthly_formatted": "Rp 675.000"
+        },
+        {
+            "package": "idbr-39",
+            "location": "ID",
+            "cpu": "Intel Xeon E5 2698V3",
+            "vcpu": "32 Vcpu",
+            "clock_speed": "3.4Ghz",
+            "memory": "64GB",
+            "memory_type": "DDR3",
+            "storage": [
+                {
+                    "type": "NVMe",
+                    "size": "256GB"
+                },
+                {
+                    "type": "HDD",
+                    "size": "6TB"
+                }
+            ],
+            "os_options": [
+                "Windows",
+                "Ubuntu",
+                "CentOS",
+                "Debian",
+                "Proxmox"
+            ],
+            "price_monthly": 775000,
+            "price_monthly_formatted": "Rp 775.000"
+        },
+        {
+            "package": "idbr-40",
+            "location": "ID",
+            "cpu": "Intel Xeon E5 2698V3",
+            "vcpu": "32 Vcpu",
+            "clock_speed": "3.4Ghz",
+            "memory": "64GB",
+            "memory_type": "DDR3",
+            "storage": [
+                {
+                    "type": "NVMe",
+                    "size": "256GB"
+                },
+                {
+                    "type": "HDD",
+                    "size": "10TB"
+                }
+            ],
+            "os_options": [
+                "Windows",
+                "Ubuntu",
+                "CentOS",
+                "Debian",
+                "Proxmox"
+            ],
+            "price_monthly": 925000,
+            "price_monthly_formatted": "Rp 925.000"
+        }
+    ]
+}

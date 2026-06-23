@@ -1,0 +1,141 @@
+{
+    "category": {
+        "slug": "nvidia",
+        "name": "NVIDIA"
+    },
+    "items": [
+        {
+            "package": "idbr-41",
+            "location": "ID",
+            "cpu": "Intel Xeon E5 2690V4",
+            "vcpu": "28 Vcpu",
+            "clock_speed": "2.4Ghz",
+            "gpu": "RTX 3060 TI",
+            "gpu_memory": "12GB",
+            "memory": "32GB",
+            "storage": [
+                {
+                    "type": "NVMe",
+                    "size": "256GB"
+                }
+            ],
+            "price_monthly": 1515000,
+            "price_monthly_formatted": "Rp 1.515.000",
+            "status": "coming_soon"
+        },
+        {
+            "package": "idbr-42",
+            "location": "ID",
+            "cpu": "Intel i7 8700",
+            "vcpu": "12 Vcpu",
+            "clock_speed": "4.6Ghz",
+            "gpu": "RTX 3050",
+            "gpu_memory": "6GB",
+            "memory": "16GB",
+            "storage": [
+                {
+                    "type": "NVMe",
+                    "size": "256GB"
+                }
+            ],
+            "price_monthly": 969000,
+            "price_monthly_formatted": "Rp 969.000",
+            "status": "available"
+        },
+        {
+            "package": "idbr-43",
+            "location": "ID",
+            "cpu": "Intel i7 8700",
+            "vcpu": "12 Vcpu",
+            "clock_speed": "4.6Ghz",
+            "gpu": "RTX 3050",
+            "gpu_memory": "6GB",
+            "memory": "32GB",
+            "storage": [
+                {
+                    "type": "NVMe",
+                    "size": "256GB"
+                }
+            ],
+            "price_monthly": 1032000,
+            "price_monthly_formatted": "Rp 1.032.000",
+            "status": "available"
+        },
+        {
+            "package": "idbr-44",
+            "location": "ID",
+            "cpu": "Intel i7 8700",
+            "vcpu": "12 Vcpu",
+            "clock_speed": "4.6Ghz",
+            "gpu": "RTX 3050",
+            "gpu_memory": "6GB",
+            "memory": "32GB",
+            "storage": [
+                {
+                    "type": "NVMe",
+                    "size": "512GB"
+                }
+            ],
+            "price_monthly": 1088000,
+            "price_monthly_formatted": "Rp 1.088.000",
+            "status": "available"
+        },
+        {
+            "package": "idbr-45",
+            "location": "ID",
+            "cpu": "Intel i5 11400",
+            "vcpu": "12 Vcpu",
+            "clock_speed": "4.4Ghz",
+            "gpu": "RTX 3050",
+            "gpu_memory": "6GB",
+            "memory": "16GB",
+            "storage": [
+                {
+                    "type": "NVMe",
+                    "size": "256GB"
+                }
+            ],
+            "price_monthly": 1037000,
+            "price_monthly_formatted": "Rp 1.037.000",
+            "status": "available"
+        },
+        {
+            "package": "idbr-46",
+            "location": "ID",
+            "cpu": "Intel i5 11400",
+            "vcpu": "12 Vcpu",
+            "clock_speed": "4.4Ghz",
+            "gpu": "RTX 3050",
+            "gpu_memory": "6GB",
+            "memory": "32GB",
+            "storage": [
+                {
+                    "type": "NVMe",
+                    "size": "256GB"
+                }
+            ],
+            "price_monthly": 1100000,
+            "price_monthly_formatted": "Rp 1.100.000",
+            "status": "available"
+        },
+        {
+            "package": "idbr-47",
+            "location": "ID",
+            "cpu": "Intel i5 11400",
+            "vcpu": "12 Vcpu",
+            "clock_speed": "4.4Ghz",
+            "gpu": "RTX 3050",
+            "gpu_memory": "6GB",
+            "memory": "32GB",
+            "storage": [
+                {
+                    "type": "NVMe",
+                    "size": "512GB"
+                }
+            ],
+            "price_monthly": 1144000,
+            "price_monthly_formatted": "Rp 1.144.000",
+            "status": "available"
+        }
+    ]
+}

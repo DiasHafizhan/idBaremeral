@@ -1,0 +1,254 @@
+{
+    "category": {
+        "slug": "intel_core",
+        "name": "Intel Core"
+    },
+    "items": [
+        {
+            "package": "idbr-1",
+            "location": "ID",
+            "cpu": "Intel i7 8700",
+            "vcpu": "12 Vcpu",
+            "clock_speed": "4.6Ghz",
+            "memory": "16GB",
+            "storage": [
+                {
+                    "type": "NVMe",
+                    "size": "256GB"
+                }
+            ],
+            "os_options": [
+                "Windows",
+                "Ubuntu",
+                "CentOS",
+                "Debian",
+                "Proxmox"
+            ],
+            "price_monthly": 425000,
+            "price_monthly_formatted": "Rp 425.000"
+        },
+        {
+            "package": "idbr-2",
+            "location": "ID",
+            "cpu": "Intel i7 8700",
+            "vcpu": "12 Vcpu",
+            "clock_speed": "4.6Ghz",
+            "memory": "32GB",
+            "storage": [
+                {
+                    "type": "NVMe",
+                    "size": "256GB"
+                }
+            ],
+            "os_options": [
+                "Windows",
+                "Ubuntu",
+                "CentOS",
+                "Debian",
+                "Proxmox"
+            ],
+            "price_monthly": 480000,
+            "price_monthly_formatted": "Rp 480.000"
+        },
+        {
+            "package": "idbr-3",
+            "location": "ID",
+            "cpu": "Intel i7 8700",
+            "vcpu": "12 Vcpu",
+            "clock_speed": "4.6Ghz",
+            "memory": "32GB",
+            "storage": [
+                {
+                    "type": "NVMe",
+                    "size": "512GB"
+                }
+            ],
+            "os_options": [
+                "Windows",
+                "Ubuntu",
+                "CentOS",
+                "Debian",
+                "Proxmox"
+            ],
+            "price_monthly": 499000,
+            "price_monthly_formatted": "Rp 499.000"
+        },
+        {
+            "package": "idbr-4",
+            "location": "ID",
+            "cpu": "Intel i7 8700",
+            "vcpu": "12 Vcpu",
+            "clock_speed": "4.6Ghz",
+            "memory": "32GB",
+            "storage": [
+                {
+                    "type": "NVMe",
+                    "size": "512GB"
+                },
+                {
+                    "type": "HDD",
+                    "size": "6TB"
+                }
+            ],
+            "os_options": [
+                "Windows",
+                "Ubuntu",
+                "CentOS",
+                "Debian",
+                "Proxmox"
+            ],
+            "price_monthly": 699000,
+            "price_monthly_formatted": "Rp 699.000"
+        },
+        {
+            "package": "idbr-5",
+            "location": "ID",
+            "cpu": "Intel i7 8700",
+            "vcpu": "12 Vcpu",
+            "clock_speed": "4.6Ghz",
+            "memory": "32GB",
+            "storage": [
+                {
+                    "type": "NVMe",
+                    "size": "512GB"
+                },
+                {
+                    "type": "HDD",
+                    "size": "2TB"
+                }
+            ],
+            "os_options": [
+                "Windows",
+                "Ubuntu",
+                "CentOS",
+                "Debian",
+                "Proxmox"
+            ],
+            "price_monthly": 599000,
+            "price_monthly_formatted": "Rp 599.000"
+        },
+        {
+            "package": "idbr-6",
+            "location": "ID",
+            "cpu": "Intel i5 11400",
+            "vcpu": "12 Vcpu",
+            "clock_speed": "4.4Ghz",
+            "memory": "16GB",
+            "storage": [
+                {
+                    "type": "NVMe",
+                    "size": "256GB"
+                }
+            ],
+            "os_options": [
+                "Windows",
+                "Ubuntu",
+                "CentOS",
+                "Debian",
+                "Proxmox"
+            ],
+            "price_monthly": 485000,
+            "price_monthly_formatted": "Rp 485.000"
+        },
+        {
+            "package": "idbr-7",
+            "location": "ID",
+            "cpu": "Intel i5 11400",
+            "vcpu": "12 Vcpu",
+            "clock_speed": "4.4Ghz",
+            "memory": "32GB",
+            "storage": [
+                {
+                    "type": "NVMe",
+                    "size": "256GB"
+                }
+            ],
+            "os_options": [
+                "Windows",
+                "Ubuntu",
+                "CentOS",
+                "Debian",
+                "Proxmox"
+            ],
+            "price_monthly": 540000,
+            "price_monthly_formatted": "Rp 540.000"
+        },
+        {
+            "package": "idbr-8",
+            "location": "ID",
+            "cpu": "Intel i5 11400",
+            "vcpu": "12 Vcpu",
+            "clock_speed": "4.4Ghz",
+            "memory": "32GB",
+            "storage": [
+                {
+                    "type": "NVMe",
+                    "size": "512GB"
+                }
+            ],
+            "os_options": [
+                "Windows",
+                "Ubuntu",
+                "CentOS",
+                "Debian",
+                "Proxmox"
+            ],
+            "price_monthly": 579000,
+            "price_monthly_formatted": "Rp 579.000"
+        },
+        {
+            "package": "idbr-9",
+            "location": "ID",
+            "cpu": "Intel i5 11400",
+            "vcpu": "12 Vcpu",
+            "clock_speed": "4.4Ghz",
+            "memory": "32GB",
+            "storage": [
+                {
+                    "type": "NVMe",
+                    "size": "512GB"
+                },
+                {
+                    "type": "HDD",
+                    "size": "6TB"
+                }
+            ],
+            "os_options": [
+                "Windows",
+                "Ubuntu",
+                "CentOS",
+                "Debian",
+                "Proxmox"
+            ],
+            "price_monthly": 755000,
+            "price_monthly_formatted": "Rp 755.000"
+        },
+        {
+            "package": "idbr-10",
+            "location": "ID",
+            "cpu": "Intel i5 11400",
+            "vcpu": "12 Vcpu",
+            "clock_speed": "4.4Ghz",
+            "memory": "32GB",
+            "storage": [
+                {
+                    "type": "NVMe",
+                    "size": "512GB"
+                },
+                {
+                    "type": "HDD",
+                    "size": "2TB"
+                }
+            ],
+            "os_options": [
+                "Windows",
+                "Ubuntu",
+                "CentOS",
+                "Debian",
+                "Proxmox"
+            ],
+            "price_monthly": 685000,
+            "price_monthly_formatted": "Rp 685.000"
+        }
+    ]
+}

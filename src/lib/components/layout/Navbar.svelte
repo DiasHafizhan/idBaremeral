@@ -11,7 +11,6 @@
 	const navLinks = [
 		{ name: 'Paket', id: 'paket', href: '/#paket' },
 		{ name: 'Fitur', id: 'fitur', href: '/#fitur' },
-		{ name: 'Rekomendasi', id: 'rekomendasi', href: '/#rekomendasi' },
 		{ name: 'Hubungi Kami', id: 'hubungi-kami', href: '/#hubungi-kami' },
 		{ name: 'Blog', id: null, href: '/blog' }
 	];
@@ -24,7 +23,7 @@
 
 		if ($page.url.pathname !== '/') return;
 
-		const sections = ['paket', 'fitur', 'rekomendasi', 'hubungi-kami'];
+		const sections = ['paket', 'fitur', 'hubungi-kami'];
 		let currentSection = activeSection;
 
 		for (const section of sections) {

@@ -8,6 +8,7 @@
 	const titleLine2 = ['Kuat', 'Karena'];
 
 	// Element refs
+	let bgImageEl = $state(null);
 	let wordEls = $state([]);
 	let baremetal = $state(null);
 	let paragraphEl = $state(null);
@@ -17,6 +18,16 @@
 	let logoEls = $state([]);
 
 	onMount(() => {
+		// 0. Background Image Animation (from opacity 0 to 1)
+		if (bgImageEl) {
+			bgImageEl.style.opacity = '0';
+			animate(
+				bgImageEl,
+				{ opacity: [0, 1] },
+				{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }
+			);
+		}
+
 		// 1. Word-by-word title animation (from top to bottom)
 		const allWordEls = wordEls.filter(Boolean);
 		if (baremetal) allWordEls.push(baremetal);
@@ -31,7 +42,7 @@
 		animate(
 			allWordEls.filter(Boolean),
 			{ opacity: [0, 1], transform: ['translateY(-30px)', 'translateY(0px)'] },
-			{ duration: 0.5, delay: stagger(0.12), ease: [0.22, 1, 0.36, 1] }
+			{ duration: 0.5, delay: stagger(0.12, { start: 1.0 }), ease: [0.22, 1, 0.36, 1] }
 		);
 
 		// 2. Paragraph animation (from top to bottom)
@@ -41,7 +52,7 @@
 			animate(
 				paragraphEl,
 				{ opacity: [0, 1], transform: ['translateY(-20px)', 'translateY(0px)'] },
-				{ duration: 0.6, delay: 0.7, easing: [0.22, 1, 0.36, 1] }
+				{ duration: 0.6, delay: 1.8, easing: [0.22, 1, 0.36, 1] }
 			);
 		}
 
@@ -54,7 +65,7 @@
 		animate(
 			btnEls,
 			{ opacity: [0, 1], transform: ['translateY(-20px)', 'translateY(0px)'] },
-			{ duration: 0.5, delay: stagger(0.15, { start: 1.0 }), ease: [0.22, 1, 0.36, 1] }
+			{ duration: 0.5, delay: stagger(0.15, { start: 2.1 }), ease: [0.22, 1, 0.36, 1] }
 		);
 
 		// 4. Powered by section staggered animation (from top to bottom)
@@ -66,7 +77,7 @@
 		animate(
 			poweredEls,
 			{ opacity: [0, 1], transform: ['translateY(-20px)', 'translateY(0px)'] },
-			{ duration: 0.5, delay: stagger(0.12, { start: 1.4 }), ease: [0.22, 1, 0.36, 1] }
+			{ duration: 0.5, delay: stagger(0.12, { start: 2.5 }), ease: [0.22, 1, 0.36, 1] }
 		);
 	});
 </script>
@@ -74,9 +85,11 @@
 <div class="relative flex min-h-screen w-full items-center overflow-hidden bg-black pt-20">
 	<!-- Background Image -->
 	<img
+		bind:this={bgImageEl}
 		src="/hero.png"
 		alt="Background"
 		class="absolute inset-0 z-0 h-full w-full object-cover object-center"
+		style="opacity: 0;"
 	/>
 
 	<div class="relative z-10 mx-auto grid max-w-7xl grid-cols-1 gap-12 px-6 lg:grid-cols-2 lg:px-8">
